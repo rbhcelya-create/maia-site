@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTYwIDE2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik1hw69hIOKAlCBpY8O0bmUiPjxyZWN0IHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiByeD0iMzgiIGZpbGw9IiNGNkYwRTQiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNCwyOCkgc2NhbGUoLjk1KSI+PHBhdGggZD0iTTAgMTE0IFEwIDUwIDI2IDUwIFE1MiA1MCA1MiAxMTQgWiIgZmlsbD0iIzFDM0EzMyIvPjxjaXJjbGUgY3g9IjI2IiBjeT0iMjIiIHI9IjIyIiBmaWxsPSIjMUMzQTMzIi8+PHBhdGggZD0iTTYyIDExNCBRNjIgNzQgODAgNzQgUTk4IDc0IDk4IDExNCBaIiBmaWxsPSIjRDk2OTRBIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1NCIgcj0iMTYiIGZpbGw9IiNEOTY5NEEiLz48cmVjdCB4PSI0MiIgeT0iODgiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxMyIgcng9IjYuNSIgZmlsbD0iI0YyQzE0RSIvPjwvZz48L3N2Zz4K">
+<title>Maïa — Mise à disposition d'auxiliaires de vie scolaire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6F0E4;
+    --cream-deep:#EFE6D3;
+    --ink:#1C3A33;        /* vert forêt profond */
+    --ink-soft:#33574E;
+    --terra:#D9694A;      /* terracotta */
+    --terra-deep:#C04E32;
+    --butter:#F2C14E;     /* jaune doux */
+    --sky:#A7C4BC;        /* vert d'eau */
+    --paper:#FBF7EF;
+    --line:rgba(28,58,51,.14);
+    --shadow:0 24px 60px -28px rgba(28,58,51,.45);
+    --serif:"Fraunces",Georgia,serif;
+    --sans:"Hanken Grotesk",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* grain */
+  body::after{
+    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.4;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;
+  }
+  ::selection{background:var(--butter);color:var(--ink)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+  /* ---------- NAV ---------- */
+  header{position:sticky;top:0;z-index:1000;transition:.4s}
+  header.scrolled{background:rgba(246,240,228,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;max-width:1200px;margin:0 auto}
+  .logo{font-family:var(--serif);font-weight:600;font-size:1.45rem;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+  .logo .dot{display:none}
+  .logo-mark{height:40px;width:auto;flex:none;display:block}
+  .logo-accent{font-style:italic;color:var(--terra)}
+  .nav-links{display:flex;gap:32px;align-items:center}
+  .nav-links a{font-size:.95rem;font-weight:500;position:relative}
+  .nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--terra);transition:.3s}
+  .nav-links a:not(.btn):hover::after{width:100%}
+  .btn{display:inline-block;background:var(--ink);color:var(--cream);padding:12px 22px;border-radius:40px;font-weight:600;font-size:.95rem;transition:.3s;border:none;cursor:pointer}
+  .btn:hover{background:var(--terra);transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(217,105,74,.6)}
+  .btn-line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn-line:hover{background:var(--ink);color:var(--cream)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+  .burger span{width:26px;height:2.5px;background:var(--ink);border-radius:2px;transition:.3s}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:70px 0 90px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:26px}
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--terra)}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,6vw,4.7rem);line-height:1.02;letter-spacing:-.02em}
+  h1 em{font-style:italic;color:var(--terra);position:relative}
+  h1 .scribble{display:inline-block;position:relative}
+  h1 .scribble svg{position:absolute;left:-2%;bottom:-12px;width:104%;height:18px}
+  .hero p.lead{font-size:1.18rem;color:var(--ink-soft);max-width:30em;margin:30px 0 38px}
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .hero-note{font-size:.9rem;color:var(--ink-soft);display:flex;align-items:center;gap:8px}
+  .hero-note b{color:var(--ink)}
+
+  /* hero visual */
+  .hero-art{position:relative;height:480px}
+  .blob{position:absolute;inset:0;background:linear-gradient(150deg,var(--sky),var(--ink-soft));border-radius:48% 52% 58% 42%/55% 45% 55% 45%;box-shadow:var(--shadow);overflow:hidden}
+  .blob::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Ccircle cx='50' cy='50' r='1.4' fill='%23F6F0E4' opacity='.25'/%3E%3C/svg%3E");background-size:26px 26px}
+  .card-float{position:absolute;background:var(--paper);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;font-size:.9rem;font-weight:600}
+  .card-float .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;flex:none}
+  .cf1{top:30px;left:-26px;animation:floaty 6s ease-in-out infinite}
+  .cf2{bottom:60px;right:-30px;animation:floaty 7s ease-in-out infinite .8s}
+  .cf3{bottom:-18px;left:40px;animation:floaty 5.5s ease-in-out infinite .4s}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .tag-people{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);text-align:center;color:var(--cream);font-family:var(--serif);font-style:italic}
+  .tag-people .big{font-size:3.4rem;line-height:1;font-weight:500}
+  .tag-people .sm{font-size:.95rem;font-family:var(--sans);font-style:normal;letter-spacing:.06em;opacity:.9;margin-top:6px}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{background:var(--ink);color:var(--cream);padding:18px 0;overflow:hidden;white-space:nowrap;margin-top:10px}
+  .marquee-track{display:inline-block;animation:scroll 26s linear infinite;font-family:var(--serif);font-style:italic;font-size:1.3rem}
+  .marquee-track span{margin:0 28px;opacity:.95}
+  .marquee-track .star{color:var(--butter);font-style:normal}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- SECTION BASICS ---------- */
+  section{position:relative}
+  .sec-pad{padding:96px 0}
+  .sec-head{max-width:40em;margin-bottom:56px}
+  .sec-head .eyebrow{margin-bottom:18px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.06;letter-spacing:-.02em}
+  h2 em{font-style:italic;color:var(--terra)}
+  .sec-head p{font-size:1.1rem;color:var(--ink-soft);margin-top:18px}
+
+  /* ---------- STEPS ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .step{background:var(--paper);border-radius:22px;padding:30px 26px 34px;border:1px solid var(--line);position:relative;transition:.4s}
+  .step:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+  .step .num{font-family:var(--serif);font-size:2.6rem;color:var(--terra);line-height:1;display:block;margin-bottom:18px;font-style:italic}
+  .step h3{font-size:1.18rem;font-weight:700;margin-bottom:8px}
+  .step p{font-size:.96rem;color:var(--ink-soft)}
+
+  /* ---------- AUDIENCES ---------- */
+  .audiences{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .aud{border-radius:28px;padding:46px 40px;position:relative;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end}
+  .aud.fam{background:linear-gradient(160deg,var(--butter),#E9A93B);color:var(--ink)}
+  .aud.eta{background:linear-gradient(160deg,var(--ink-soft),var(--ink));color:var(--cream)}
+  .aud .kicker{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;opacity:.8}
+  .aud h3{font-family:var(--serif);font-size:2rem;font-weight:400;margin:10px 0 14px;letter-spacing:-.01em}
+  .aud p{font-size:1.02rem;opacity:.92;max-width:24em;margin-bottom:24px}
+  .aud .arrow{display:inline-flex;align-items:center;gap:10px;font-weight:600}
+  .aud .arrow svg{transition:.3s}
+  .aud:hover .arrow svg{transform:translateX(6px)}
+  .aud .deco{position:absolute;top:-40px;right:-30px;width:170px;height:170px;border-radius:50%;border:2px dashed currentColor;opacity:.25}
+  .aud ul{list-style:none;margin-bottom:24px}
+  .aud ul li{font-size:.98rem;padding:6px 0;display:flex;gap:10px;opacity:.92}
+  .aud ul li::before{content:"✓";font-weight:700;opacity:.7}
+
+  /* ---------- VALUES ---------- */
+  .values-wrap{background:var(--cream-deep)}
+  .values{display:grid;grid-template-columns:repeat(3,1fr);gap:38px}
+  .val{position:relative}
+  .val .ic{width:58px;height:58px;border-radius:16px 16px 16px 4px;background:var(--terra);color:var(--paper);display:grid;place-items:center;font-size:1.6rem;margin-bottom:20px;rotate:-4deg}
+  .val:nth-child(2) .ic{background:var(--ink);rotate:4deg}
+  .val:nth-child(3) .ic{background:var(--butter);color:var(--ink);rotate:-3deg}
+  .val:nth-child(4) .ic{background:var(--sky);color:var(--ink)}
+  .val:nth-child(5) .ic{background:var(--ink-soft)}
+  .val:nth-child(6) .ic{background:var(--terra-deep)}
+  .val h3{font-size:1.2rem;font-weight:700;margin-bottom:8px}
+  .val p{color:var(--ink-soft);font-size:.98rem}
+  .values{margin-top:10px}
+  .values.six{grid-template-columns:repeat(3,1fr)}
+
+  /* ---------- STATS ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center}
+  .stat .n{font-family:var(--serif);font-size:clamp(2.6rem,5vw,3.6rem);color:var(--terra);line-height:1;font-style:italic}
+  .stat .l{font-size:.96rem;color:var(--ink-soft);margin-top:8px}
+
+  /* ---------- QUOTE ---------- */
+  .quote-wrap{background:var(--ink);color:var(--cream);overflow:hidden}
+  .quote{max-width:46em;margin:0 auto;text-align:center;position:relative}
+  .quote .mark{font-family:var(--serif);font-size:7rem;color:var(--terra);line-height:.6;display:block}
+  blockquote{font-family:var(--serif);font-size:clamp(1.5rem,3.2vw,2.3rem);font-style:italic;font-weight:400;line-height:1.3;letter-spacing:-.01em}
+  .quote cite{display:block;margin-top:28px;font-family:var(--sans);font-style:normal;font-size:.98rem;letter-spacing:.04em;opacity:.85}
+  .quote cite b{color:var(--butter)}
+
+  /* ---------- RECRUITMENT BANNER ---------- */
+  .recruit{background:var(--butter);border-radius:32px;padding:54px 56px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;position:relative;overflow:hidden}
+  .recruit .deco{position:absolute;bottom:-60px;left:-30px;width:220px;height:220px;border-radius:50% 50% 50% 12px;background:rgba(28,58,51,.08);rotate:12deg}
+  .recruit h2{max-width:14em}
+  .recruit p{color:var(--ink-soft);margin-top:12px;max-width:30em}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+  .contact-info h2{margin-bottom:20px}
+  .contact-info p{color:var(--ink-soft);font-size:1.05rem;margin-bottom:28px;max-width:26em}
+  .contact-list{list-style:none}
+  .contact-list li{display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-weight:500}
+  .contact-list .ic{width:44px;height:44px;border-radius:12px;background:var(--cream-deep);display:grid;place-items:center;font-size:1.2rem;flex:none}
+  form{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:38px;box-shadow:var(--shadow)}
+  .field{margin-bottom:20px}
+  .field label{display:block;font-size:.88rem;font-weight:600;margin-bottom:7px}
+  .field input,.field select,.field textarea{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--cream);font-family:var(--sans);font-size:.98rem;color:var(--ink);transition:.25s}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--terra);background:var(--paper)}
+  .field textarea{resize:vertical;min-height:110px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  form .btn{width:100%;justify-content:center;margin-top:6px;padding:16px}
+  .form-ok{display:none;text-align:center;padding:30px 10px}
+  .form-ok.show{display:block}
+  .form-ok .big{font-family:var(--serif);font-size:1.6rem;font-style:italic;color:var(--terra);margin-bottom:10px}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:var(--cream);padding:70px 0 34px}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;margin-bottom:50px}
+  footer .logo{color:var(--cream);margin-bottom:16px}
+  footer p.tag{opacity:.7;max-width:24em;font-size:.96rem}
+  .foot-col h4{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-bottom:16px;font-weight:700}
+  .foot-col a{display:block;padding:6px 0;opacity:.85;font-size:.96rem;transition:.25s}
+  .foot-col a:hover{opacity:1;color:var(--butter);padding-left:6px}
+  .foot-bottom{border-top:1px solid rgba(246,240,228,.18);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:.86rem;opacity:.65}
+
+  /* ---------- REVEAL ANIM ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:.9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  [data-load]{opacity:0;transform:translateY(22px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  [data-load="1"]{animation-delay:.05s}[data-load="2"]{animation-delay:.18s}
+  [data-load="3"]{animation-delay:.31s}[data-load="4"]{animation-delay:.44s}
+  [data-load="5"]{animation-delay:.57s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:900px){
+    .nav-links{position:fixed;inset:0 0 0 auto;width:78%;max-width:340px;background:var(--paper);flex-direction:column;justify-content:center;gap:26px;transform:translateX(100%);transition:.4s;box-shadow:var(--shadow);z-index:1001}
+    .nav-links.open{transform:none}
+    .burger{display:flex;z-index:1002}
+    .hero-grid{grid-template-columns:1fr;gap:30px}
+    .hero-art{height:360px;order:-1}
+    .steps{grid-template-columns:1fr 1fr}
+    .audiences{grid-template-columns:1fr}
+    .values,.values.six{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr;gap:36px}
+    .contact-grid{grid-template-columns:1fr;gap:40px}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .recruit{padding:40px 32px}
+    .row2{grid-template-columns:1fr}
+  }
+  @media(max-width:520px){.foot-grid{grid-template-columns:1fr}.cf1,.cf2{display:none}}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <nav>
+    <a href="#" class="logo"><svg class="logo-mark" viewBox="-6 -6 110 126" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 114 Q0 50 26 50 Q52 50 52 114 Z" fill="#1C3A33"/><circle cx="26" cy="22" r="22" fill="#1C3A33"/><path d="M62 114 Q62 74 80 74 Q98 74 98 114 Z" fill="#D9694A"/><circle cx="80" cy="54" r="16" fill="#D9694A"/><rect x="42" y="88" width="26" height="13" rx="6.5" fill="#F2C14E"/></svg>Ma<span class="logo-accent">ïa</span></a>
+    <div class="nav-links" id="menu">
+      <a href="#metier">Le métier</a>
+      <a href="#familles">Familles</a>
+      <a href="#etablissements">Établissements</a>
+      <a href="#recrutement">Devenir AVS</a>
+      <a href="#contact" class="btn">Demander une AVS</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow" data-load="1">Mise à disposition d'auxiliaires de vie scolaire</span>
+      <h1 data-load="2">Chaque enfant mérite un
+        <span class="scribble"><em>vrai soutien</em>
+          <svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 14 C50 4 150 4 197 11" stroke="#F2C14E" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+        </span>
+        vers la réussite.</h1>
+      <p class="lead" data-load="3">Nous accompagnons familles et établissements dans la recherche d'auxiliaires de vie scolaire formés, bienveillants et disponibles — pour que chaque élève trouve sa place en classe.</p>
+      <div class="hero-cta" data-load="4">
+        <a href="#contact" class="btn">Trouver une AVS</a>
+        <a href="#metier" class="btn btn-line">Comment ça marche</a>
+      </div>
+      <p class="hero-note" data-load="5" style="margin-top:26px">⏱ <span><b>Réponse sous 48h</b> · Intervention en milieu scolaire & périscolaire</span></p>
+    </div>
+    <div class="hero-art" data-load="3">
+      <div class="blob">
+        <div class="tag-people"><span class="big">+850</span><span class="sm">ÉLÈVES ACCOMPAGNÉS</span></div>
+      </div>
+      <div class="card-float cf1"><span class="ic" style="background:#F2C14E">🎒</span> Suivi personnalisé</div>
+      <div class="card-float cf2"><span class="ic" style="background:#A7C4BC">🤝</span> AVS formées & vérifiées</div>
+      <div class="card-float cf3"><span class="ic" style="background:#D9694A;color:#fff">📍</span> Près de chez vous</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Inclusion <span class="star">✦</span></span><span>Bienveillance <span class="star">✦</span></span><span>Autonomie <span class="star">✦</span></span><span>Confiance <span class="star">✦</span></span><span>Accompagnement <span class="star">✦</span></span><span>Réussite <span class="star">✦</span></span>
+    <span>Inclusion <span class="star">✦</span></span><span>Bienveillance <span class="star">✦</span></span><span>Autonomie <span class="star">✦</span></span><span>Confiance <span class="star">✦</span></span><span>Accompagnement <span class="star">✦</span></span><span>Réussite <span class="star">✦</span></span>
+  </div>
+</div>
+
+<!-- STEPS -->
+<section class="sec-pad" id="metier">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Comment ça marche</span>
+      <h2>Un accompagnement <em>simple</em>, du premier contact à la classe.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span class="num">01</span><h3>Votre besoin</h3><p>Vous nous décrivez la situation de l'élève, ses besoins et le cadre d'intervention souhaité.</p></div>
+      <div class="step reveal"><span class="num">02</span><h3>La bonne personne</h3><p>Nous sélectionnons une AVS formée et vérifiée, dont le profil correspond à l'enfant.</p></div>
+      <div class="step reveal"><span class="num">03</span><h3>La rencontre</h3><p>Famille, école et AVS se rencontrent pour construire ensemble un accompagnement cohérent.</p></div>
+      <div class="step reveal"><span class="num">04</span><h3>Le suivi</h3><p>Un référent reste à vos côtés et ajuste l'accompagnement tout au long de l'année.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCES -->
+<section class="sec-pad" style="padding-top:0">
+  <div class="wrap audiences">
+    <div class="aud fam reveal" id="familles">
+      <div class="deco"></div>
+      <span class="kicker">Pour les familles</span>
+      <h3>Un soutien sur mesure pour votre enfant</h3>
+      <ul>
+        <li>Accompagnement individuel adapté</li>
+        <li>AVS de confiance, proche de chez vous</li>
+        <li>Un interlocuteur unique tout au long de l'année</li>
+      </ul>
+      <a href="#contact" class="arrow">Demander un accompagnement
+        <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><path d="M1 7h19m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="aud eta reveal" id="etablissements">
+      <div class="deco"></div>
+      <span class="kicker">Pour les établissements</span>
+      <h3>Renforcez vos équipes en un temps record</h3>
+      <ul>
+        <li>AVS qualifiées, disponibles rapidement</li>
+        <li>Gestion administrative simplifiée</li>
+        <li>Remplacements et missions ponctuelles</li>
+      </ul>
+      <a href="#contact" class="arrow">Faire une demande
+        <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><path d="M1 7h19m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-wrap sec-pad">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Nos engagements</span>
+      <h2>Des AVS choisies pour leur <em>cœur</em> autant que pour leurs compétences.</h2>
+    </div>
+    <div class="values six">
+      <div class="val reveal"><div class="ic">❤️</div><h3>Bienveillance</h3><p>Chaque AVS place l'écoute et le respect de l'enfant au centre de son accompagnement.</p></div>
+      <div class="val reveal"><div class="ic">🎓</div><h3>Formation continue</h3><p>Nos intervenants sont formés à l'inclusion scolaire et aux besoins spécifiques.</p></div>
+      <div class="val reveal"><div class="ic">🔍</div><h3>Profils vérifiés</h3><p>Casier judiciaire, références et entretiens approfondis avant chaque mission.</p></div>
+      <div class="val reveal"><div class="ic">🌱</div><h3>Autonomie</h3><p>Notre objectif : rendre l'élève progressivement plus autonome dans ses apprentissages.</p></div>
+      <div class="val reveal"><div class="ic">🤲</div><h3>Lien constant</h3><p>Famille, école et AVS avancent main dans la main, avec une vraie circulation de l'information.</p></div>
+      <div class="val reveal"><div class="ic">⚡</div><h3>Réactivité</h3><p>Une équipe disponible et une réponse à chaque demande sous 48 heures.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="sec-pad" style="padding:80px 0">
+  <div class="wrap stats">
+    <div class="stat reveal"><div class="n" data-count="850">0</div><div class="l">élèves accompagnés</div></div>
+    <div class="stat reveal"><div class="n" data-count="320">0</div><div class="l">AVS dans notre réseau</div></div>
+    <div class="stat reveal"><div class="n" data-count="96" data-suffix="%">0</div><div class="l">de familles satisfaites</div></div>
+    <div class="stat reveal"><div class="n" data-count="48" data-suffix="h">0</div><div class="l">délai moyen de réponse</div></div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-wrap sec-pad">
+  <div class="wrap quote reveal">
+    <span class="mark">“</span>
+    <blockquote>Depuis qu'une AVS de Maïa accompagne notre fils, il ose lever la main en classe. On a retrouvé un enfant qui a envie d'aller à l'école.</blockquote>
+    <cite>Sarah M. — <b>maman de Lucas, 8 ans</b></cite>
+  </div>
+</section>
+
+<!-- RECRUITMENT -->
+<section class="sec-pad" id="recrutement" style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="recruit reveal">
+      <div class="deco"></div>
+      <div>
+        <span class="eyebrow">On recrute</span>
+        <h2 style="margin-top:14px">Et si vous deveniez <em>auxiliaire de vie scolaire&nbsp;?</em></h2>
+        <p>Rejoignez un réseau qui valorise votre métier : accompagnement, formation, et missions près de chez vous.</p>
+      </div>
+      <a href="#contact" class="btn" style="white-space:nowrap">Postuler maintenant</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec-pad" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <span class="eyebrow">Parlons-en</span>
+      <h2>Dites-nous tout sur <em>votre besoin.</em></h2>
+      <p>Que vous soyez parent, établissement scolaire ou futur·e AVS, écrivez-nous. Nous revenons vers vous sous 48 heures.</p>
+      <ul class="contact-list">
+        <li><span class="ic">✉️</span> contact@maia-avs.fr</li>
+        <li><span class="ic">📞</span> 01 23 45 67 89</li>
+        <li><span class="ic">🕘</span> Du lundi au vendredi, 9h – 18h</li>
+      </ul>
+    </div>
+    <form id="form" class="reveal">
+      <div id="formFields">
+        <div class="row2">
+          <div class="field"><label>Prénom & nom</label><input type="text" required placeholder="Camille Durand"></div>
+          <div class="field"><label>Email</label><input type="email" required placeholder="vous@email.fr"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Téléphone</label><input type="tel" placeholder="06 ..."></div>
+          <div class="field"><label>Vous êtes</label>
+            <select required>
+              <option value="">Choisir…</option>
+              <option>Une famille</option>
+              <option>Un établissement scolaire</option>
+              <option>Candidat·e AVS</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Votre message</label><textarea placeholder="Décrivez la situation, les besoins, le secteur géographique…"></textarea></div>
+        <button type="submit" class="btn">Envoyer ma demande</button>
+      </div>
+      <div class="form-ok" id="formOk">
+        <div class="big">Merci ! 🎉</div>
+        <p>Votre demande a bien été prise en compte. Notre équipe vous recontacte sous 48 heures.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="logo"><svg class="logo-mark" viewBox="-6 -6 110 126" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 114 Q0 50 26 50 Q52 50 52 114 Z" fill="#F6F0E4"/><circle cx="26" cy="22" r="22" fill="#F6F0E4"/><path d="M62 114 Q62 74 80 74 Q98 74 98 114 Z" fill="#D9694A"/><circle cx="80" cy="54" r="16" fill="#D9694A"/><rect x="42" y="88" width="26" height="13" rx="6.5" fill="#F2C14E"/></svg>Ma<span class="logo-accent">ïa</span></a>
+        <p class="tag">La mise à disposition d'auxiliaires de vie scolaire, pensée pour relier les enfants, les familles et les écoles.</p>
+      </div>
+      <div class="foot-col"><h4>Services</h4><a href="#familles">Pour les familles</a><a href="#etablissements">Pour les établissements</a><a href="#metier">Notre méthode</a></div>
+      <div class="foot-col"><h4>Rejoindre</h4><a href="#recrutement">Devenir AVS</a><a href="#contact">Candidature spontanée</a><a href="#contact">Nous contacter</a></div>
+      <div class="foot-col"><h4>Infos</h4><a href="#">Mentions légales</a><a href="#">Confidentialité</a><a href="#">FAQ</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Maïa — Tous droits réservés.</span>
+      <span>Fait avec ❤️ pour une école plus inclusive.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // header scroll
+  const header=document.getElementById('header');
+  addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>30));
+
+  // burger
+  const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',()=>menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+
+  // reveal on scroll
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.16});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // count up
+  const counters=document.querySelectorAll('[data-count]');
+  const cio=new IntersectionObserver((es)=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'';
+    let t=0;const step=end/60;
+    const run=()=>{t+=step;if(t<end){el.textContent=Math.floor(t)+suf;requestAnimationFrame(run)}else el.textContent=end+suf};
+    run();cio.unobserve(el);
+  }),{threshold:.6});
+  counters.forEach(c=>cio.observe(c));
+
+  // form
+  document.getElementById('form').addEventListener('submit',ev=>{
+    ev.preventDefault();
+    document.getElementById('formFields').style.display='none';
+    document.getElementById('formOk').classList.add('show');
+  });
+</script>
+</body>
+</html>
